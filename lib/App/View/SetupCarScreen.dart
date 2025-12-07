@@ -34,7 +34,6 @@ class SetupCarScreen extends GetView<SetupCarController> {
 
                 const SizedBox(height: 15),
 
-                // -------- Upload Car Image --------
                 Obx(() => ImageUploadBox(
                   // onTap: controller.pickCarImage,
                   imagePath: controller.carImagePath.value.isNotEmpty

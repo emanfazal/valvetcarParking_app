@@ -28,7 +28,6 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Back Arrow Title
               Row(
                 children: [
                   const Icon(Icons.arrow_back, size: 26),

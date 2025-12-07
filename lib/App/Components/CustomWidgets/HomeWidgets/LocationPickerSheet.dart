@@ -20,7 +20,6 @@ class LocationPickerSheet extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          /// HEADER
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -36,7 +35,6 @@ class LocationPickerSheet extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          /// SEARCH INPUT
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
@@ -68,7 +66,6 @@ class LocationPickerSheet extends StatelessWidget {
               TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           const SizedBox(height: 10),
 
-          /// SAMPLE RESULT ITEM
           _resultItem(
             title: "Islamabad International Airport",
             subtitle: "New Islamabad Airport Road",

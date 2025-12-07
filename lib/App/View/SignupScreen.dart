@@ -35,9 +35,8 @@ class SignupScreen extends GetView<SignupController> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
 
-                /// LEFT BACK BUTTON
                 Container(
-                  width: 50,   // same width as right spacer
+                  width: 50,
                   height: 50,
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -67,7 +66,7 @@ class SignupScreen extends GetView<SignupController> {
                 ),
 
                 const SizedBox(
-                  width: 50,  // matches left button width
+                  width: 50,
                 ),
               ],
             ),

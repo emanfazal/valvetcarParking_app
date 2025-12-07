@@ -40,7 +40,6 @@ class ValetCard extends StatelessWidget {
 
               const SizedBox(width: 12),
 
-              /// Name + Rating + Role
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -135,7 +134,6 @@ class ValetCard extends StatelessWidget {
 
               const SizedBox(width: 14),
 
-              /// ACCEPT BUTTON — PURPLE PILL
               Expanded(
                 child: Container(
                   height: 50,

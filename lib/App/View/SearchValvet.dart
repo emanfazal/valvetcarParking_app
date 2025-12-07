@@ -14,10 +14,8 @@ class SearchValvetScreen extends GetView<ValetController> {
       body: Stack(
         children: [
 
-          /// Background map from controller
           Positioned.fill(child: controller.mapBackground),
 
-          /// Bottom sheet progress UI
           Positioned(
             bottom: 0,
             left: 0,

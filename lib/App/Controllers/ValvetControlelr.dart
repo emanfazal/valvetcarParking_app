@@ -8,13 +8,10 @@ class ValetController extends GetxController {
   var progress = 0.0.obs;
   Timer? _timer;
 
-  /// MAP CONTROLLER
   late final MapController mapController;
 
-  /// Initial position (use your real location or from HomeController)
   final LatLng initialPos = const LatLng(33.6844, 73.0479);
 
-  /// Reactive marker position
   var currentPos = const LatLng(33.6844, 73.0479).obs;
 
   @override
@@ -23,9 +20,6 @@ class ValetController extends GetxController {
     super.onInit();
   }
 
-  /// ---------------------------
-  /// REAL MAP WIDGET (replaces grey container)
-  /// ---------------------------
   Widget get mapBackground {
     return Obx(
           () => FmMap(
@@ -48,7 +42,6 @@ class ValetController extends GetxController {
           ),
         ],
 
-        // Optional route line settings
         polylineOptions: const FmPolylineOptions(
           strokeWidth: 3,
           color: Colors.blue,
@@ -57,7 +50,6 @@ class ValetController extends GetxController {
     );
   }
 
-  /// CUSTOM MARKER (same dot and shadow style)
   Widget _buildMarker() {
     return Column(
       children: [
@@ -81,9 +73,6 @@ class ValetController extends GetxController {
     );
   }
 
-  /// ---------------------------
-  /// Fake valet list (replace with API)
-  /// ---------------------------
   List<Map<String, dynamic>> valets = [
     {
       "image": "assets/images/valet1.png",
@@ -127,9 +116,6 @@ class ValetController extends GetxController {
     });
   }
 
-  /// ---------------------------
-  /// Cancel → go back to home
-  /// ---------------------------
   void cancelRequest() {
     _timer?.cancel();
     Get.offAllNamed("/home");

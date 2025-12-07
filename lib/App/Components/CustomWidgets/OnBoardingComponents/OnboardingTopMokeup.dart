@@ -26,9 +26,7 @@ class OnboardingTopMockup extends StatelessWidget {
   }
 }
 
-// Source - https://stackoverflow.com/a
-// Posted by d3raymon
-// Retrieved 2025-12-06, License - CC BY-SA 4.0
+
 
 class CurvedTopClipper extends CustomClipper<Path> {
   @override
@@ -37,10 +35,8 @@ class CurvedTopClipper extends CustomClipper<Path> {
 
     Path path = Path();
 
-    // Start at top-left
     path.moveTo(0, 0);
 
-    // Create outward convex curve
     path.quadraticBezierTo(
       size.width / 2,        // control point X
       curveDepth * 2,        // control point Y (go downward to create outward curve)
@@ -48,13 +44,10 @@ class CurvedTopClipper extends CustomClipper<Path> {
       0,                     // end point Y
     );
 
-    // Go down right side
     path.lineTo(size.width, size.height);
 
-    // Bottom-left
     path.lineTo(0, size.height);
 
-    // Close
     path.close();
 
     return path;

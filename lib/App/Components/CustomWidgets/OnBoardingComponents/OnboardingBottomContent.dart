@@ -29,7 +29,6 @@ class OnboardingBottomContent extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
-            // TITLE
             Row(
               children: [
                 const Icon(Icons.directions_car, color: AppColors.primary),
@@ -45,7 +44,6 @@ class OnboardingBottomContent extends StatelessWidget {
 
             const SizedBox(height: 12),
 
-            // DESCRIPTION
             Text(
               "Quickly find available spaces designed specifically for your car. "
                   "Say goodbye to endless searching and park with ease!",
@@ -72,13 +70,11 @@ class OnboardingBottomContent extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
 
-                      /// Invisible icon to keep the row symmetric
                       const Opacity(
                         opacity: 0,
                         child: Icon(Icons.arrow_forward),
                       ),
 
-                      /// Centered Text
                       const Text(
                         "Get Started",
                         style: TextStyle(
@@ -88,7 +84,6 @@ class OnboardingBottomContent extends StatelessWidget {
                         ),
                       ),
 
-                      /// Visible arrow on right side
                       Padding(
                         padding: const EdgeInsets.only(right: 20),
                         child: const Icon(Icons.arrow_forward, color: Colors.white),
@@ -104,10 +99,8 @@ class OnboardingBottomContent extends StatelessWidget {
               Row(
                 children: [
 
-                  // LEFT SPACER TO BALANCE BUTTON
                   const SizedBox(width: 56),
 
-                  // CENTERED INDICATORS
                   Expanded(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -118,7 +111,6 @@ class OnboardingBottomContent extends StatelessWidget {
                     ),
                   ),
 
-                  // NEXT BUTTON
                   GestureDetector(
                     onTap: onNext,
                     child: Container(
