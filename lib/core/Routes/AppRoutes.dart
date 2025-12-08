@@ -2,7 +2,7 @@ import 'package:elabd_task/Features/ResetPasswordScreen/Bindings/resetpassword_b
 import 'package:elabd_task/Features/HomeScreen/Bindings/home_bindngs.dart';
 import 'package:elabd_task/Features/Auth/SignIn/Bindings/login_bindings.dart';
 import 'package:elabd_task/Features/OnboardingScreen/Bindings/onboarding_bindings.dart';
-import 'package:elabd_task/Features/CarSetupScreen/Bindings/setup_carbinding.dart';
+import 'package:elabd_task/Features/CarSetupScreen/Bindings/setupcar_bindings.dart';
 import 'package:elabd_task/Features/Auth/SignUp/Bindings/signup_bindings.dart';
 import 'package:elabd_task/Features/ResetPasswordScreen/View/ResetPasswordScreen.dart';
 import 'package:elabd_task/Features/HomeScreen/View/HomeScreen.dart';
