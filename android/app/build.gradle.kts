@@ -1,6 +1,6 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")   // no version here!
+    id("org.jetbrains.kotlin.android") version "2.0.21"
     id("dev.flutter.flutter-gradle-plugin")
 }
 
