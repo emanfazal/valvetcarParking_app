@@ -25,7 +25,6 @@ class LoginScreen extends GetView<LoginController> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Top header with close and sign up button
                 Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Row(
@@ -78,12 +77,10 @@ class LoginScreen extends GetView<LoginController> {
 
                 const SizedBox(height: 10),
 
-                // Logo image
                 Image.asset(Assets.imagesPrimaryLogo, height: ResponsiveHelper.getResponsiveHeight(context, 80)),
 
                 const SizedBox(height: 10),
 
-                // Title and description text
                 Text(
                   "Login",
                   style: AppTextStyles.bodyMediumBold,

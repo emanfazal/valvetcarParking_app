@@ -78,7 +78,6 @@ class LocationPickerSheet extends StatelessWidget {
 
           SizedBox(height: ResponsiveHelper.getResponsiveHeight(context, 25)),
 
-          /// ---------- RESULT TITLE ----------
           Text(
             "Result",
             style: TextStyle(
@@ -88,7 +87,6 @@ class LocationPickerSheet extends StatelessWidget {
           ),
           SizedBox(height: ResponsiveHelper.getResponsiveHeight(context, 10)),
 
-          /// ---------- RESULT LIST ----------
           Expanded(
             child: SingleChildScrollView(
               child: Column(
@@ -123,7 +121,6 @@ class LocationPickerSheet extends StatelessWidget {
     );
   }
 
-  /// ---------- SINGLE RESULT ITEM ----------
   Widget _resultItem(
       BuildContext context, {
         required String title,
@@ -144,7 +141,6 @@ class LocationPickerSheet extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            /// Left side (icon + text)
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -178,7 +174,6 @@ class LocationPickerSheet extends StatelessWidget {
               ],
             ),
 
-            /// Right side (distance)
             Text(
               distance,
               style: TextStyle(

@@ -28,7 +28,6 @@ class CarCard extends StatelessWidget {
     double screenWidth = ResponsiveHelper.getScreenWidth(context);
     double cardWidth;
 
-    // Responsive width logic
     if (screenWidth < 400) {
       cardWidth = screenWidth * 0.65;
     } else if (screenWidth < 800) {

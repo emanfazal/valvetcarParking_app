@@ -28,7 +28,6 @@ class ResetPasswordController extends GetxController {
 
 
 
-    // If validations pass, simulate loading
     isLoading.value = true;
 
     await Future.delayed(const Duration(seconds: 2)); // Simulate an API request

@@ -16,8 +16,8 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width:MediaQuery.of(context).size.height * 0.6,  // Fixed width responsive
-      height: ResponsiveHelper.getResponsiveHeight(context, 60), // Fixed height responsive
+      width:MediaQuery.of(context).size.height * 0.6,
+      height: ResponsiveHelper.getResponsiveHeight(context, 60),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
@@ -30,7 +30,7 @@ class PrimaryButton extends StatelessWidget {
           text,
           style: TextStyle(
             color: Colors.white,
-            fontSize: ResponsiveHelper.getResponsiveFontSize(context, 16), // Adjust text size for responsiveness
+            fontSize: ResponsiveHelper.getResponsiveFontSize(context, 16),
             fontWeight: FontWeight.w600,
           ),
         ),

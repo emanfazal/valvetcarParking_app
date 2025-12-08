@@ -30,14 +30,12 @@ class SwipeableBody extends StatelessWidget {
         itemBuilder: (context, index) {
           return Column(
             children: [
-              // Top content (Image part)
               Expanded(
                 flex: 6,
                 child: OnboardingTopMockup(
                   imagePath: images[index],
                 ),
               ),
-              // Bottom content (Text, button part)
               Expanded(
                 flex: 6,
                 child: OnboardingBottomContent(

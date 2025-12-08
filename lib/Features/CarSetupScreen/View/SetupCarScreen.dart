@@ -19,7 +19,7 @@ class SetupCarScreen extends GetView<SetupCarController> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.all(ResponsiveHelper.getResponsiveWidth(context, 20)), // Adjust padding for responsiveness
+            padding: EdgeInsets.all(ResponsiveHelper.getResponsiveWidth(context, 20)),
             child: Column(
               children: [
                 // Title
@@ -55,7 +55,6 @@ class SetupCarScreen extends GetView<SetupCarController> {
 
                 ),
         
-                // Car Plate Number TextField
                 CustomTextField(
                   hint: "Car Plate Number",
                   controller: controller.carPlateCtrl,
@@ -63,7 +62,6 @@ class SetupCarScreen extends GetView<SetupCarController> {
 
                 ),
         
-                // Car Colour TextField
                 CustomTextField(
                   hint: "Car Colour",
                   controller: controller.carColorCtrl,
@@ -81,7 +79,6 @@ class SetupCarScreen extends GetView<SetupCarController> {
         
                 const SizedBox(height: 12),
         
-                // Setup Later Button
                 GestureDetector(
                   onTap: controller.skipSetup,
                   child: Text(

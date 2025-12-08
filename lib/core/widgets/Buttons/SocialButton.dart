@@ -36,7 +36,7 @@ class SocialButton extends StatelessWidget {
             Text(
               text,
               style: TextStyle(
-                fontSize: ResponsiveHelper.getResponsiveFontSize(context, 15), // Adjust font size based on screen size
+                fontSize: ResponsiveHelper.getResponsiveFontSize(context, 15),
                 fontWeight: FontWeight.w500,
               ),
             ),

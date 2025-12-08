@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:free_map/free_map.dart';
 
 class ValetController extends GetxController {
-  // Progress for searching animation
   var progress = 0.0.obs;
   Timer? _timer;
 
@@ -31,7 +30,7 @@ class ValetController extends GetxController {
           initialZoom: 15,
           initialCenter: currentPos.value,
           onTap: (latlng, point) {
-            currentPos.value = latlng as LatLng; // Update position when tapping map
+            currentPos.value = latlng as LatLng;
           },
         ),
 

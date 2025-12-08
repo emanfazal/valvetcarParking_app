@@ -10,14 +10,7 @@ class SetupCarController extends GetxController {
   RxString carImagePath = ''.obs;
   RxBool isLoading = false.obs;
 
-  // final ImagePicker picker = ImagePicker();
-  //
-  // Future<void> pickCarImage() async {
-  //   final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-  //   if (image != null) {
-  //     carImagePath.value = image.path;
-  //   }
-  // }
+
 
   void addCar() async {
     if (carNameCtrl.text.isEmpty ||

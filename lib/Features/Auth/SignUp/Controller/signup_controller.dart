@@ -17,7 +17,6 @@ class SignupController extends GetxController {
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
   late final RegExp emailRegExp;
 
-  // Password validation: at least 8 characters, one letter, and one number
   final String passwordPattern =
       r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$';
   late final RegExp passwordRegExp;
@@ -26,7 +25,6 @@ class SignupController extends GetxController {
   void onInit() {
     super.onInit();
 
-    // Initialize the RegExp objects here instead of the initializer list
     emailRegExp = RegExp(emailPattern);
     passwordRegExp = RegExp(passwordPattern);
   }
@@ -66,10 +64,10 @@ class SignupController extends GetxController {
 
     isLoading.value = true;
 
-    await Future.delayed(const Duration(seconds: 2)); // Fake API call
+    await Future.delayed(const Duration(seconds: 2));
 
     isLoading.value = false;
-    Get.toNamed('/setup-car');  // Navigate to SetupCar screen
+    Get.toNamed('/setup-car');
 
     Get.snackbar("Success", "Account created successfully!");
   }

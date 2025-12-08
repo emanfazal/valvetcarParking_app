@@ -76,19 +76,19 @@ class SignupScreen extends GetView<SignupController> {
                 CustomTextField(
                   hint: "Username",
                   controller: controller.usernameCtrl,
-                  keyboardType: TextInputType.text, // Default for text input
+                  keyboardType: TextInputType.text,
                 ),
 
                 CustomTextField(
                   hint: "Email",
                   controller: controller.emailCtrl,
-                  keyboardType: TextInputType.emailAddress, // Use email keyboard
+                  keyboardType: TextInputType.emailAddress,
                 ),
 
                 CustomTextField(
                   hint: "Phone Number",
                   controller: controller.phoneCtrl,
-                  keyboardType: TextInputType.phone, // Phone number keyboard
+                  keyboardType: TextInputType.phone,
                 ),
 
                 const SizedBox(height: 8),
@@ -140,7 +140,6 @@ class SignupScreen extends GetView<SignupController> {
 
                 const Center(child: Text("or")),
 
-                // Social Buttons (Google, Apple)
                 SocialButton(
                   text: "Continue with Google",
                   iconPath: Assets.iconsGoogle,
@@ -155,7 +154,6 @@ class SignupScreen extends GetView<SignupController> {
 
                 const SizedBox(height: 15),
 
-                // Sign In link
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children:  [

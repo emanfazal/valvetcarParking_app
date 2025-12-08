@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../Controller/onboarding_controller.dart';
 import '../../../generated/assets.dart';
 import '../Widgets/OnBoardingComponents/FixedNavButtons.dart';
-import '../Widgets/OnBoardingComponents/swipeable_body.dart';  // Ensure to import your assets
+import '../Widgets/OnBoardingComponents/swipeable_body.dart';
 
 class OnboardingView extends StatelessWidget {
   final PageController pageController = PageController();

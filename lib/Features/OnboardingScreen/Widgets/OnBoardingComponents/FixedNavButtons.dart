@@ -21,7 +21,6 @@ class FixedBody extends StatelessWidget {
       color: Colors.white,
       child: Column(
         children: [
-          // Show "Get Started" button only on the last page
           if (currentPage == totalPages - 1)
             SizedBox(
               width: ResponsiveHelper.getResponsiveWidth(context, 420),  // Fixed width responsive
@@ -29,7 +28,7 @@ class FixedBody extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: onNext,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary, // Purple color
+                  backgroundColor: AppColors.primary,
                   padding: const EdgeInsets.symmetric(vertical: 18),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(40),
@@ -53,10 +52,9 @@ class FixedBody extends StatelessWidget {
               ),
             )
           else
-          // Page Indicator for pages except the last page
             Row(
               children: [
-                const SizedBox(width: 56),  // Space at the start
+                const SizedBox(width: 56),
 
                 Expanded(
                   child: Row(
@@ -71,10 +69,10 @@ class FixedBody extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: 10),
                   child: GestureDetector(
-                    onTap: onNext,  // Action for next page
+                    onTap: onNext,
                     child: Container(
-                      width: ResponsiveHelper.getResponsiveWidth(context, 56),  // Fixed width responsive
-                      height: ResponsiveHelper.getResponsiveHeight(context, 60), //
+                      width: ResponsiveHelper.getResponsiveWidth(context, 56),
+                      height: ResponsiveHelper.getResponsiveHeight(context, 60),
                       decoration: const BoxDecoration(
                         color: AppColors.primary,
                         shape: BoxShape.circle,

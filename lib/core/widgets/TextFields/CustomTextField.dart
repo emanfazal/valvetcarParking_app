@@ -17,7 +17,7 @@ class CustomTextField extends StatelessWidget {
     required this.controller,
     this.obscure = false,
     this.suffixIcon,
-    this.keyboardType = TextInputType.text,  // Default to text, can be overridden for phone number input
+    this.keyboardType = TextInputType.text,
   });
 
   @override
@@ -27,15 +27,15 @@ class CustomTextField extends StatelessWidget {
       child: TextField(
         controller: controller,
         obscureText: obscure,
-        keyboardType: keyboardType, // Set the keyboard type (phone number or text)
+        keyboardType: keyboardType,
         decoration: InputDecoration(
           filled: true,
           fillColor: Colors.white,
           hintText: hint,
           hintStyle: AppTextStyles.hintTextStyle,
           contentPadding: EdgeInsets.symmetric(
-            horizontal: ResponsiveHelper.getResponsiveWidth(context, 20), // Adjust horizontal padding based on screen size
-            vertical: ResponsiveHelper.getResponsiveHeight(context, 18), // Adjust vertical padding
+            horizontal: ResponsiveHelper.getResponsiveWidth(context, 20),
+            vertical: ResponsiveHelper.getResponsiveHeight(context, 18),
           ),
           suffixIcon: suffixIcon,
           border: OutlineInputBorder(

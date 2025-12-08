@@ -20,7 +20,7 @@ class SecondaryButton extends StatelessWidget {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: ResponsiveHelper.getResponsiveFontSize(context, 14), // Adjust font size based on screen size
+          fontSize: ResponsiveHelper.getResponsiveFontSize(context, 14),
           fontWeight: FontWeight.w500,
           color: Colors.black54,
         ),

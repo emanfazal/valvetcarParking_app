@@ -10,11 +10,9 @@ class LoginController extends GetxController {
   RxBool isPasswordHidden = true.obs;
   RxBool isLoading = false.obs;
 
-  // Email validation regex
   String emailPattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
   late final RegExp emailRegExp;
 
-  // Password validation: at least 8 characters, one letter, and one number
   String passwordPattern = r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$';
   late final RegExp passwordRegExp;
 
@@ -54,14 +52,13 @@ class LoginController extends GetxController {
     if (!validateInputs()) return;
 
     isLoading.value = true;
-    await Future.delayed(const Duration(seconds: 2)); // Simulate an API call
+    await Future.delayed(const Duration(seconds: 2));
     isLoading.value = false;
 
     Get.toNamed('/home');
     Get.snackbar("Success", "Logged in successfully!");
   }
 
-  // ✅ Navigation Functions
   void gotoSignup() {
     Get.toNamed('/signup');
   }

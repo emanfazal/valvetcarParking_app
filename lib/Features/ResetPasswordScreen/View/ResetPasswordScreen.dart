@@ -23,7 +23,6 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Header with back button
                 Row(
                   children: [
                     Container(
@@ -62,14 +61,12 @@ class ResetPasswordScreen extends GetView<ResetPasswordController> {
                 ),
                 const SizedBox(height: 25),
 
-                // Email or Username TextField
                 CustomTextField(
                   hint: "Email or username",
                   controller: controller.emailCtrl,
                 ),
                 const SizedBox(height: 20),
 
-                // Reset Password Button or Loading Indicator
                 Obx(() => controller.isLoading.value
                     ? const CircularProgressIndicator()
                     : PrimaryButton(

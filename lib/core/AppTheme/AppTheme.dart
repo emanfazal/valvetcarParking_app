@@ -43,7 +43,6 @@ class AppTheme {
       ),
     ),
 
-    // ✅ Date picker theme
     datePickerTheme: DatePickerThemeData(
       backgroundColor: AppColors.background,
       headerBackgroundColor:AppColors.primary,
@@ -67,7 +66,6 @@ class AppTheme {
       WidgetStateProperty.all(AppColors.primary.withOpacity(0.2)),
     ),
 
-    // ✅ Time picker theme
     timePickerTheme: TimePickerThemeData(
       backgroundColor: AppColors.background,
       hourMinuteColor: AppColors.primary.withOpacity(0.1),

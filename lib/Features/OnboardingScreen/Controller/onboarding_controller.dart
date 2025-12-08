@@ -15,7 +15,6 @@ class OnboardingController extends GetxController {
         curve: Curves.ease,
       );
     } else {
-      // Navigate to the login page after the last page
       Get.offAllNamed('/login');
     }
   }
