@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:free_map/free_map.dart';
 
@@ -12,87 +14,102 @@ import '../Widgets/HomeWidgets/DatePicker.dart';
 import '../Widgets/HomeWidgets/LocationField.dart';
 import '../Widgets/HomeWidgets/TimePicker.dart';
 
-
 class HomeScreen extends GetView<HomeController> {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          SizedBox.expand(
-            child: Obx(
-                  () => FmMap(
-                mapController: controller.mapController,
-                mapOptions: MapOptions(
-                  minZoom: 5,
-                  maxZoom: 18,
-                  initialZoom: 15,
-                  initialCenter: controller.initialPos,
-                  onTap: (pos, point) => controller.onMapTap(point),
-                ),
-                markers: [
-                  Marker(
-                    height: ResponsiveHelper.getResponsiveHeight(context, 250),
-                    width: ResponsiveHelper.getResponsiveWidth(context, 250),
-                    point: controller.currentPos.value ?? controller.initialPos,
-                    child: Image.asset(Assets.iconsMarker),
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        // ✅ Instantly close app on back press
+        if (!didPop) {
+          if (Platform.isAndroid) {
+            SystemNavigator.pop();
+          } else {
+            exit(0);
+          }
+        }
+      },
+      child: Scaffold(
+        body: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            SizedBox.expand(
+              child: Obx(
+                    () => FmMap(
+                  mapController: controller.mapController,
+                  mapOptions: MapOptions(
+                    minZoom: 5,
+                    maxZoom: 18,
+                    initialZoom: 15,
+                    initialCenter: controller.initialPos,
+                    onTap: (pos, point) => controller.onMapTap(point),
                   ),
-                ],
-                polylineOptions: const FmPolylineOptions(
-                  strokeWidth: 3,
-                  color: Colors.blue,
-                ),
-              ),
-            ),
-          ),
-
-          Positioned(
-            top: ResponsiveHelper.getResponsiveHeight(context, 40),
-            left: ResponsiveHelper.getResponsiveWidth(context, 20),
-            right: ResponsiveHelper.getResponsiveWidth(context, 20),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _circleIcon(context, Assets.iconsList),
-                _circleIcon(context, Assets.iconsBellSimple),
-              ],
-            ),
-          ),
-
-          Positioned(
-            top: MediaQuery.of(context).size.height * 0.40,
-            right: ResponsiveHelper.getResponsiveWidth(context, 20),
-            child: IgnorePointer(
-              ignoring: false,
-              child: Container(
-                padding: EdgeInsets.all(
-                    ResponsiveHelper.getResponsiveWidth(context, 10)),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black,
-                      blurRadius: 8,
-                      spreadRadius: 1,
+                  markers: [
+                    Marker(
+                      height:
+                      ResponsiveHelper.getResponsiveHeight(context, 250),
+                      width:
+                      ResponsiveHelper.getResponsiveWidth(context, 250),
+                      point: controller.currentPos.value ??
+                          controller.initialPos,
+                      child: Image.asset(Assets.iconsMarker),
                     ),
                   ],
-                ),
-                child: Image.asset(
-                  Assets.iconsNavigationArrow,
-                  width: ResponsiveHelper.getResponsiveWidth(context, 30),
-                  height: ResponsiveHelper.getResponsiveHeight(context, 30),
-                  fit: BoxFit.contain,
+                  polylineOptions: const FmPolylineOptions(
+                    strokeWidth: 3,
+                    color: Colors.blue,
+                  ),
                 ),
               ),
             ),
-          ),
 
-          _bottomSheet(context),
-        ],
+            Positioned(
+              top: ResponsiveHelper.getResponsiveHeight(context, 40),
+              left: ResponsiveHelper.getResponsiveWidth(context, 20),
+              right: ResponsiveHelper.getResponsiveWidth(context, 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _circleIcon(context, Assets.iconsList),
+                  _circleIcon(context, Assets.iconsBellSimple),
+                ],
+              ),
+            ),
+
+            Positioned(
+              top: MediaQuery.of(context).size.height * 0.40,
+              right: ResponsiveHelper.getResponsiveWidth(context, 20),
+              child: IgnorePointer(
+                ignoring: false,
+                child: Container(
+                  padding: EdgeInsets.all(
+                      ResponsiveHelper.getResponsiveWidth(context, 10)),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        blurRadius: 8,
+                        spreadRadius: 1,
+                      ),
+                    ],
+                  ),
+                  child: Image.asset(
+                    Assets.iconsNavigationArrow,
+                    width: ResponsiveHelper.getResponsiveWidth(context, 30),
+                    height: ResponsiveHelper.getResponsiveHeight(context, 30),
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ),
+
+            _bottomSheet(context),
+          ],
+        ),
       ),
     );
   }
@@ -132,39 +149,44 @@ class HomeScreen extends GetView<HomeController> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text("Select Your Car",
-                style: TextStyle(
-                    fontSize:
-                    ResponsiveHelper.getResponsiveFontSize(context, 15),
-                    fontWeight: FontWeight.w600)),
+            Text(
+              "Select Your Car",
+              style: TextStyle(
+                fontSize: ResponsiveHelper.getResponsiveFontSize(context, 15),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             SizedBox(height: ResponsiveHelper.getResponsiveHeight(context, 10)),
             SizedBox(
               height: ResponsiveHelper.getResponsiveHeight(context, 110),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: controller.cars.length,
-                separatorBuilder: (_, __) => SizedBox(
-                  width: ResponsiveHelper.getResponsiveWidth(context, 12),
-                ),
+                separatorBuilder: (_, __) =>
+                    SizedBox(width: ResponsiveHelper.getResponsiveWidth(context, 12)),
                 itemBuilder: (_, index) {
                   final car = controller.cars[index];
-                  return Obx(() => CarCard(
-                    image: car["image"],
-                    name: car["name"],
-                    plate: car["plate"],
-                    color: car["color"],
-                    isSelected: controller.selectedCar.value == index,
-                    onTap: () => controller.selectCar(index),
-                  ));
+                  return Obx(
+                        () => CarCard(
+                      image: car["image"],
+                      name: car["name"],
+                      plate: car["plate"],
+                      color: car["color"],
+                      isSelected: controller.selectedCar.value == index,
+                      onTap: () => controller.selectCar(index),
+                    ),
+                  );
                 },
               ),
             ),
             SizedBox(height: ResponsiveHelper.getResponsiveHeight(context, 18)),
-            Text("Select Drop Off Location",
-                style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize:
-                    ResponsiveHelper.getResponsiveFontSize(context, 15))),
+            Text(
+              "Select Drop Off Location",
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: ResponsiveHelper.getResponsiveFontSize(context, 15),
+              ),
+            ),
             SizedBox(height: ResponsiveHelper.getResponsiveHeight(context, 8)),
             LocationField(
               value: controller.selectedLocation.value,

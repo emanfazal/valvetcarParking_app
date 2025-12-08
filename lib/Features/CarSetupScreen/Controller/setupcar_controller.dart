@@ -2,15 +2,15 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 class SetupCarController extends GetxController {
+  // Text controllers
   final carNameCtrl = TextEditingController();
   final modelCtrl = TextEditingController();
   final carPlateCtrl = TextEditingController();
   final carColorCtrl = TextEditingController();
 
+  // Observables
   RxString carImagePath = ''.obs;
   RxBool isLoading = false.obs;
-
-
 
   void addCar() async {
     if (carNameCtrl.text.isEmpty ||
@@ -22,16 +22,28 @@ class SetupCarController extends GetxController {
     }
 
     isLoading.value = true;
-
-    await Future.delayed(const Duration(seconds: 2));
-
+    await Future.delayed(const Duration(seconds: 2)); // Simulate API call
     isLoading.value = false;
-Get.toNamed('/home');
-    Get.snackbar("Success", "Car Setup Completed!");
+
+    clearFields();
+
+    Get.offAllNamed('/home');
+    Get.snackbar("Success", "Car setup completed!");
   }
 
   void skipSetup() {
-    Get.toNamed('/home');
+    // Clear any partially entered data
+    clearFields();
+
+    Get.offAllNamed('/home');
     Get.snackbar("Skipped", "You can set up your car later!");
+  }
+
+  void clearFields() {
+    carNameCtrl.clear();
+    modelCtrl.clear();
+    carPlateCtrl.clear();
+    carColorCtrl.clear();
+    carImagePath.value = '';
   }
 }

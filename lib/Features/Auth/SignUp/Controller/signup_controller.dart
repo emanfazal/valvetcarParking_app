@@ -12,19 +12,17 @@ class SignupController extends GetxController {
   RxBool confirmPassHidden = true.obs;
   RxBool isLoading = false.obs;
 
-  // Email validation regex
   final String emailPattern =
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
-  late final RegExp emailRegExp;
-
   final String passwordPattern =
       r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$';
+
+  late final RegExp emailRegExp;
   late final RegExp passwordRegExp;
 
   @override
   void onInit() {
     super.onInit();
-
     emailRegExp = RegExp(emailPattern);
     passwordRegExp = RegExp(passwordPattern);
   }
@@ -46,8 +44,9 @@ class SignupController extends GetxController {
 
     if (!passwordRegExp.hasMatch(passwordCtrl.text)) {
       Get.snackbar(
-          "Error",
-          "Password must be at least 8 characters long, include one letter, and one number");
+        "Error",
+        "Password must be at least 8 characters long, include one letter, and one number",
+      );
       return false;
     }
 
@@ -64,10 +63,17 @@ class SignupController extends GetxController {
 
     isLoading.value = true;
 
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2)); // simulate API delay
 
     isLoading.value = false;
-    Get.toNamed('/setup-car');
+
+    usernameCtrl.clear();
+    emailCtrl.clear();
+    phoneCtrl.clear();
+    passwordCtrl.clear();
+    confirmPasswordCtrl.clear();
+
+    Get.offAllNamed('/setup-car');
 
     Get.snackbar("Success", "Account created successfully!");
   }

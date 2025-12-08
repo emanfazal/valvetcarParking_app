@@ -10,10 +10,13 @@ class LoginController extends GetxController {
   RxBool isPasswordHidden = true.obs;
   RxBool isLoading = false.obs;
 
-  String emailPattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
-  late final RegExp emailRegExp;
+  // Email & Password validation patterns
+  final String emailPattern =
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$';
+  final String passwordPattern =
+      r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$';
 
-  String passwordPattern = r'^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*?&]{8,}$';
+  late final RegExp emailRegExp;
   late final RegExp passwordRegExp;
 
   @override
@@ -52,18 +55,17 @@ class LoginController extends GetxController {
     if (!validateInputs()) return;
 
     isLoading.value = true;
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2)); // Simulate API delay
     isLoading.value = false;
 
-    Get.toNamed('/home');
+    emailCtrl.clear();
+    passCtrl.clear();
+
+    Get.offAllNamed('/home');
+
     Get.snackbar("Success", "Logged in successfully!");
   }
 
-  void gotoSignup() {
-    Get.toNamed('/signup');
-  }
-
-  void gotoForgotPassword() {
-    Get.toNamed('/forgotPassword');
-  }
+  void gotoSignup() => Get.toNamed('/signup');
+  void gotoForgotPassword() => Get.toNamed('/forgotPassword');
 }
