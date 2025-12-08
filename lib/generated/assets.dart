@@ -4,6 +4,7 @@ class Assets {
 
   static const String iconsApple = 'assets/Icons/apple.png';
   static const String iconsBellSimple = 'assets/Icons/BellSimple.png';
+  static const String iconsCloseIcon = 'assets/Icons/CloseIcon.png';
   static const String iconsGoogle = 'assets/Icons/Google.png';
   static const String iconsGpsFix = 'assets/Icons/GpsFix.png';
   static const String iconsList = 'assets/Icons/List.png';
