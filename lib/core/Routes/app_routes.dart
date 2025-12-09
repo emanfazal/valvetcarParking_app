@@ -4,7 +4,7 @@ import 'package:elabd_task/Features/Auth/SignIn/Bindings/login_bindings.dart';
 import 'package:elabd_task/Features/OnboardingScreen/Bindings/onboarding_bindings.dart';
 import 'package:elabd_task/Features/CarSetupScreen/Bindings/setupcar_bindings.dart';
 import 'package:elabd_task/Features/Auth/SignUp/Bindings/signup_bindings.dart';
-import 'package:elabd_task/Features/ResetPasswordScreen/View/ResetPasswordScreen.dart';
+import 'package:elabd_task/Features/ResetPasswordScreen/View/resetpassword_screen.dart';
 import 'package:elabd_task/Features/HomeScreen/View/home_screen.dart';
 import 'package:elabd_task/Features/Auth/SignIn/View/login_screen.dart';
 import 'package:elabd_task/Features/OnboardingScreen/View/OnboardingScreen.dart';

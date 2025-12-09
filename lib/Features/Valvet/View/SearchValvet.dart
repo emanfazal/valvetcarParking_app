@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../Controller/valvet_controller.dart';
-import '../Widgets/ValvetWidgets/SearchProgress.dart';
+import '../Widgets/ValvetWidgets/search_progress.dart';
 
 
 class SearchValvetScreen extends GetView<ValetController> {
