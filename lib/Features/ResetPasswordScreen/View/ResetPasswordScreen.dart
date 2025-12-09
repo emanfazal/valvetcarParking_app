@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import '../../../core/AppTheme/app_colors.dart';
 import '../../../core/AppTheme/text_styles.dart';
 import '../../../core/utils/Helpers/responsive_helpers.dart';
-import '../../../core/widgets/Buttons/PrimaryButton.dart';
-import '../../../core/widgets/TextFields/CustomTextField.dart';
+import '../../../core/widgets/Buttons/primary_button.dart';
+import '../../../core/widgets/TextFields/custom_textfield.dart';
 import '../Controller/resetpassword_controller.dart';
 
 class ResetPasswordScreen extends GetView<ResetPasswordController> {

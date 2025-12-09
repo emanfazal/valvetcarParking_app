@@ -3,10 +3,10 @@ import 'package:get/get.dart';
 
 import '../../../core/AppTheme/app_colors.dart';
 import '../../../core/utils/Helpers/responsive_helpers.dart';
-import '../../../core/widgets/Buttons/PrimaryButton.dart';
-import '../../../core/widgets/TextFields/CustomTextField.dart';
+import '../../../core/widgets/Buttons/primary_button.dart';
+import '../../../core/widgets/TextFields/custom_textfield.dart';
 import '../Controller/setupcar_controller.dart';
-import '../Widgets/SetupComponents/ImageUploadBox.dart';
+import '../Widgets/SetupComponents/imageupload_box.dart';
 
 
 class SetupCarScreen extends GetView<SetupCarController> {

@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../Controller/LoginController.dart';
+import '../Controller/login_controller.dart';
 
 class LoginBindings extends Bindings {
   @override

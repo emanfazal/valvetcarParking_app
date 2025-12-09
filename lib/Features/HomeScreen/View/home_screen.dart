@@ -5,10 +5,10 @@ import 'package:get/get.dart';
 import 'package:free_map/free_map.dart';
 
 import '../../../core/utils/Helpers/responsive_helpers.dart';
-import '../../../core/widgets/Buttons/PrimaryButton.dart';
+import '../../../core/widgets/Buttons/primary_button.dart';
 import '../../../generated/assets.dart';
 import '../../Valvet/Controller/valvet_controller.dart';
-import '../Controller/HomeController.dart';
+import '../Controller/home_controller.dart';
 import '../Widgets/HomeWidgets/CarCard.dart';
 import '../Widgets/HomeWidgets/DatePicker.dart';
 import '../Widgets/HomeWidgets/LocationField.dart';

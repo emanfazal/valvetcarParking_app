@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 
-import '../Controller/HomeController.dart';
+import '../Controller/home_controller.dart';
 
 
 class HomeBindings extends Bindings {
