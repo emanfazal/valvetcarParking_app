@@ -25,7 +25,6 @@ class SignupScreen extends GetView<SignupController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /// ======= TOP BAR =======
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -65,7 +64,6 @@ class SignupScreen extends GetView<SignupController> {
 
                 const SizedBox(height: 20),
 
-                /// ======= USERNAME =======
                 Obx(() => CustomTextField(
                   hint: "Username",
                   controller: controller.usernameCtrl,
@@ -74,7 +72,6 @@ class SignupScreen extends GetView<SignupController> {
                   errorMessage: "Username is required",
                 )),
 
-                /// ======= EMAIL =======
                 Obx(() => CustomTextField(
                   hint: "Email",
                   controller: controller.emailCtrl,
@@ -83,7 +80,6 @@ class SignupScreen extends GetView<SignupController> {
                   errorMessage: "Valid email is required",
                 )),
 
-                /// ======= PHONE =======
                 Obx(() => CustomTextField(
                   hint: "Phone Number",
                   controller: controller.phoneCtrl,
@@ -99,7 +95,7 @@ class SignupScreen extends GetView<SignupController> {
                   style: TextStyle(fontSize: 11, color: Colors.black54),
                 ),
 
-                /// ======= PASSWORD =======
+
                 Obx(() => CustomTextField(
                   hint: "Create Password",
                   controller: controller.passwordCtrl,
@@ -116,7 +112,6 @@ class SignupScreen extends GetView<SignupController> {
                   ),
                 )),
 
-                /// ======= CONFIRM PASSWORD =======
                 Obx(() => CustomTextField(
                   hint: "Retype Password",
                   controller: controller.confirmPasswordCtrl,
@@ -134,7 +129,6 @@ class SignupScreen extends GetView<SignupController> {
 
                 const SizedBox(height: 20),
 
-                /// ======= SIGNUP BUTTON =======
                 Obx(() => controller.isLoading.value
                     ? const Center(child: CircularProgressIndicator())
                     : Center(
@@ -146,10 +140,8 @@ class SignupScreen extends GetView<SignupController> {
 
                 const SizedBox(height: 18),
 
-                /// ======= OR DIVIDER =======
                 const Center(child: Text("or")),
 
-                /// ======= SOCIAL BUTTONS =======
                 SocialButton(
                   text: "Continue with Google",
                   iconPath: Assets.iconsGoogle,
@@ -163,7 +155,6 @@ class SignupScreen extends GetView<SignupController> {
 
                 const SizedBox(height: 15),
 
-                /// ======= LOGIN LINK =======
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
